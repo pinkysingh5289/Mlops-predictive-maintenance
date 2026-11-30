@@ -1,0 +1,88 @@
+2026-11-30 13:31:20 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-11-30 13:31:20 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-11-30 13:31:20 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-11-30 13:31:20 | INFO | src.data_preprocessing:data_preprocessing:23 | Data Preprocessing Started...
+2026-11-30 13:31:21 | INFO | src.data_preprocessing:data_preprocessing:26 | after dropping (50000, 30)
+2026-11-30 13:31:21 | ERROR | src.data_preprocessing:data_preprocessing:63 | The Exception occurs 'Series' object has no attribute 'names'...
+Traceback (most recent call last):
+
+  File "C:\Mlops-predictive-maintenance\mlops\main.py", line 12, in <module>
+    main()
+    └ <function main at 0x0000023AA124FB60>
+
+  File "C:\Mlops-predictive-maintenance\mlops\main.py", line 9, in main
+    xtrain_resample,xtest_transform,ytrain_resample,ytest = data_preprocessing(df)
+                                                            │                  └        record_id            timestamp  mine_id  ...  seal_condition_score  bearing_age_months  failure_within_7_days
+                                                            │                    0       ...
+                                                            └ <function data_preprocessing at 0x0000023AA12D0670>
+
+> File "C:\Mlops-predictive-maintenance\mlops\src\data_preprocessing.py", line 34, in data_preprocessing
+    logger.info(f'indpendent column : {x.columns} and target columns : {y.names}')
+    │      │                           │ │                              └ 0        0
+    │      │                           │ │                                1        0
+    │      │                           │ │                                2        0
+    │      │                           │ │                                3        0
+    │      │                           │ │                                4        0
+    │      │                           │ │                                        ..
+    │      │                           │ │                                49995    0
+    │      │                           │ │                                49996    0
+    │      │                           │ │                                49997    0
+    │      │                           │ │                                49998    0
+    │      │                           │ │                                49999    0
+    │      │                           │ │                                Name...
+    │      │                           │ └ <pandas._libs.properties.AxisProperty object at 0x0000023AB263BFA0>
+    │      │                           └        vibration_rms  vibration_peak  vibration_kurtosis  ...  previous_failure_count  seal_condition_score  bearing_age_mont...
+    │      └ <function Logger.info at 0x0000023AB5757740>
+    └ <loguru.logger handlers=[(id=1, level=20, sink=<lambda>), (id=2, level=10, sink='logs\app_{time:YYYY-MM-DD}.log')]>
+
+  File "C:\Mlops-predictive-maintenance\.venv\Lib\site-packages\pandas\core\generic.py", line 6434, in __getattr__
+    return object.__getattribute__(self, name)
+                                   │     └ 'names'
+                                   └ 0        0
+                                     1        0
+                                     2        0
+                                     3        0
+                                     4        0
+                                             ..
+                                     49995    0
+                                     49996    0
+                                     49997    0
+                                     49998    0
+                                     49999    0
+                                     Name...
+
+AttributeError: 'Series' object has no attribute 'names'. Did you mean: 'name'?
+2026-11-30 13:32:26 | INFO | src.data_ingestion:data_ingestion:20 | Data Ingestion Started..........
+2026-11-30 13:32:26 | INFO | src.data_ingestion:data_ingestion:22 | Data Ingestion Completed with (50000, 30)
+2026-11-30 13:32:26 | INFO | src.data_ingestion:data_ingestion:23 | Data Columns :Index(['record_id', 'timestamp', 'mine_id', 'conveyor_id', 'idler_id',
+       'vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months', 'failure_within_7_days'],
+      dtype='str')
+2026-11-30 13:32:26 | INFO | src.data_preprocessing:data_preprocessing:23 | Data Preprocessing Started...
+2026-11-30 13:32:26 | INFO | src.data_preprocessing:data_preprocessing:26 | after dropping (50000, 30)
+2026-11-30 13:32:26 | INFO | src.data_preprocessing:data_preprocessing:34 | indpendent column : Index(['vibration_rms', 'vibration_peak', 'vibration_kurtosis',
+       'vibration_crest_factor', 'bpfo_amplitude', 'bpfi_amplitude',
+       'bsf_amplitude', 'ftf_amplitude', 'bearing_temperature',
+       'acoustic_level', 'rotational_speed', 'ambient_temperature', 'humidity',
+       'dust_concentration', 'moisture_level', 'operating_hours',
+       'conveyor_load', 'belt_speed', 'motor_current', 'lubrication_age_hours',
+       'last_maintenance_hours', 'previous_failure_count',
+       'seal_condition_score', 'bearing_age_months'],
+      dtype='str') and target columns : failure_within_7_days
+2026-11-30 13:32:26 | INFO | src.data_preprocessing:data_preprocessing:39 | Train and Test Data : (35000, 24),(15000, 24)
+2026-11-30 13:32:26 | INFO | src.data_preprocessing:data_preprocessing:60 | Data PreProcessing completed successfully...
