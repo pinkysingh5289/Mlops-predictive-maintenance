@@ -10,7 +10,7 @@ authors = [
     {name = "Project Author", email = "author@example.com"},
 ]
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 license = {text = "MIT"}
 
 dependencies = [
@@ -23,6 +23,12 @@ dependencies = [
     "jinja2>=3.0.0",
     "dvc>=3.0.0",
     "python-dotenv>=1.0.0",
+    "flaml[automl]>=2.8.0",
+    "loguru>=0.8.0",
+    "imblearn>=0.0",
+    "streamlit>=1.68.0",
+    "gradio>=6.33.0",
+    "pydentic>=0.0.1.dev3",
 ]
 
 [project.optional-dependencies]
